@@ -1,0 +1,163 @@
+:root {
+  color-scheme: light dark;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 14px;
+}
+
+body {
+  width: 300px;
+  margin: 0;
+  color: #15171a;
+  background: #f6f8fa;
+}
+
+.popup-shell {
+  padding: 14px;
+}
+
+.topbar,
+.speed-row,
+footer {
+  display: flex;
+  align-items: center;
+}
+
+.topbar {
+  justify-content: space-between;
+  gap: 16px;
+}
+
+h1,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+#currentSpeed {
+  margin-top: 2px;
+  color: #5d6673;
+  font-size: 13px;
+}
+
+.switch {
+  position: relative;
+  width: 42px;
+  height: 24px;
+  flex: 0 0 auto;
+}
+
+.switch input {
+  position: absolute;
+  opacity: 0;
+}
+
+.switch span {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: #a7b0bd;
+  cursor: pointer;
+}
+
+.switch span::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 140ms ease;
+}
+
+.switch input:checked + span {
+  background: #1677ff;
+}
+
+.switch input:checked + span::after {
+  transform: translateX(18px);
+}
+
+.speed-row {
+  gap: 8px;
+  margin-top: 16px;
+}
+
+button,
+input {
+  border: 1px solid #cbd3dd;
+  border-radius: 7px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+
+button {
+  min-width: 40px;
+  min-height: 36px;
+  padding: 0 12px;
+  cursor: pointer;
+  font-weight: 650;
+}
+
+button:hover {
+  border-color: #8aa8d6;
+  background: #eef5ff;
+}
+
+#speed {
+  width: 100%;
+  min-height: 34px;
+  padding: 0 10px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.presets {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.presets button {
+  min-width: 0;
+  padding: 0 6px;
+}
+
+footer {
+  justify-content: flex-end;
+  margin-top: 14px;
+}
+
+footer button {
+  min-height: 32px;
+  font-size: 13px;
+}
+
+@media (prefers-color-scheme: dark) {
+  body {
+    color: #f3f5f7;
+    background: #1f242b;
+  }
+
+  #currentSpeed {
+    color: #aab4c0;
+  }
+
+  button,
+  input {
+    border-color: #3f4854;
+    background: #2a3038;
+  }
+
+  button:hover {
+    border-color: #6ea0e8;
+    background: #24384f;
+  }
+}
